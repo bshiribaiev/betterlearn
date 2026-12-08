@@ -17,10 +17,10 @@ services:
         value: https://betterlearn.app/auth/callback
       # The Chrome extension sends Origin: chrome-extension://<id> on POST/PUT/PATCH
       - key: APP_CORS_ALLOWED_ORIGINS
-        value: https://betterlearn.app,chrome-extension://bjpkkciaacohihngilaefhlcdedogheg
+        value: https://betterlearn.app,chrome-extension://bjpkkciaacohihngilaefhlcdedogheg,chrome-extension://nppnopfjkjfpnffejakpjdpadlbghonf
       # The second origin is the Chrome extension's Google sign-in (chrome.identity redirect)
       - key: APP_GOOGLE_ALLOWED_ORIGINS
-        value: https://betterlearn.app,https://bjpkkciaacohihngilaefhlcdedogheg.chromiumapp.org
+        value: https://betterlearn.app,https://bjpkkciaacohihngilaefhlcdedogheg.chromiumapp.org,https://nppnopfjkjfpnffejakpjdpadlbghonf.chromiumapp.org
       # Supabase Postgres
       - key: DATABASE_URL
         sync: false          # jdbc:postgresql://<host>:5432/postgres?sslmode=require
