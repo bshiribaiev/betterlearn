@@ -3,6 +3,10 @@ spring:
     url: ${env.DATABASE_URL:${DATABASE_URL:jdbc:postgresql://localhost:5433/betterlearn?stringtype=unspecified}}
     username: ${env.DATABASE_USERNAME:${DATABASE_USERNAME:betterlearn}}
     password: ${env.DATABASE_PASSWORD:${DATABASE_PASSWORD:betterlearn}}
+    # Supabase's session pooler allows 15 connections. During a deploy the old and new
+    # servers run at once, so each must stay at or under 7.
+    hikari:
+      maximum-pool-size: 5
   jpa:
     hibernate:
       ddl-auto: validate
