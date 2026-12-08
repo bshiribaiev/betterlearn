@@ -2,7 +2,6 @@ import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink, NavigationEnd } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
-import { Problem } from '../leetcode/models/problem.model';
 import { QuizTopic, QuizConcept, FlashcardTerm } from '../quiz/models/quiz.model';
 import { QuizService } from '../quiz/services/quiz.service';
 import { SearchInputComponent } from '../../shared/components/search-input/search-input.component';
@@ -12,8 +11,6 @@ import { cachedFetch } from '../../shared/services/cached-fetch';
 interface DashboardData {
   dueCount: number;
   totalCount: number;
-  masteredProblems: number;
-  dueProblems: Problem[];
   topicsDueCount: number;
   topicsTotalCount: number;
   masteredTopicItems: number;
@@ -23,13 +20,11 @@ interface DashboardData {
 }
 
 interface DueItem {
-  type: 'concept' | 'leetcode';
   id: number;
   label: string;
   sublabel: string;
   nextReview: string;
-  url?: string;
-  concept?: QuizConcept;
+  concept: QuizConcept;
 }
 
 @Component({
@@ -55,7 +50,6 @@ export class DashboardComponent implements OnInit {
 
   // All items for search
   allConcepts: QuizConcept[] = [];
-  allProblems: Problem[] = [];
 
   ngOnInit() {
     this.loadData();
@@ -136,22 +130,10 @@ export class DashboardComponent implements OnInit {
     return this.dueItems;
   }
 
-  get dueNotes(): DueItem[] {
-    return this.filteredDueItems.filter(i => i.type === 'concept');
-  }
-
-  get dueLeetcode(): DueItem[] {
-    return this.filteredDueItems.filter(i => i.type === 'leetcode');
-  }
 
   get searchResultNotes(): QuizConcept[] {
     if (!this.searchQuery) return [];
     return this.allConcepts.filter(c => matchesSearch(this.searchQuery, c.name, c.topicName));
-  }
-
-  get searchResultProblems(): Problem[] {
-    if (!this.searchQuery) return [];
-    return this.allProblems.filter(p => matchesSearch(this.searchQuery, p.title));
   }
 
   dueLabel(nextReview: string): string {
@@ -187,11 +169,8 @@ export class DashboardComponent implements OnInit {
 
     const items: DueItem[] = [];
 
-    for (const p of this.data.dueProblems) {
-      items.push({ type: 'leetcode', id: p.id, label: 'LeetCode', sublabel: p.title, nextReview: p.nextReview, url: p.url });
-    }
     for (const c of this.data.dueConcepts) {
-      items.push({ type: 'concept', id: c.id, label: c.topicName, sublabel: c.name, nextReview: c.nextReview, concept: c });
+      items.push({ id: c.id, label: c.topicName, sublabel: c.name, nextReview: c.nextReview, concept: c });
     }
 
     items.sort((a, b) => a.nextReview.localeCompare(b.nextReview));
@@ -209,6 +188,5 @@ export class DashboardComponent implements OnInit {
 
   private loadSearchData() {
     this.quizService.findAllConcepts().subscribe(c => this.allConcepts = c);
-    this.http.get<Problem[]>('/api/leetcode').subscribe(p => this.allProblems = p);
   }
 }

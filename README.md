@@ -7,7 +7,7 @@
 <div align="center">
   <img src="frontend/public/favicon.svg" alt="BetterLearn" width="80" height="80"/>
   <h3>BetterLearn</h3>
-  <p>Spaced repetition learning app with notes, AI-generated quizzes/flashcards, and LeetCode tracking.<br/>Built to actually retain what you study.</p>
+  <p>Spaced repetition learning app with notes and AI-generated quizzes/flashcards, plus a Chrome extension for LeetCode practice.<br/>Built to actually retain what you study.</p>
   <a href="https://betterlearn.app" target="_blank">Visit</a> ·
   <a href="https://github.com/bshiribaiev/betterlearn/issues">Report Bug</a> ·
   <a href="https://github.com/bshiribaiev/betterlearn/issues">Request Feature</a>
@@ -36,7 +36,7 @@ BetterLearn is a full-stack spaced repetition app that helps you retain what you
 
 - Take notes on any topic, and Gemini generates quizzes from your content
 - Define terms in your notes and review them as flashcards
-- Track LeetCode problems with automatic review scheduling, rating them right on LeetCode or NeetCode with the Chrome extension
+- Track LeetCode problems with automatic review scheduling from a Chrome extension on LeetCode and NeetCode (the web app has no LeetCode page)
 - Add vocabulary words with AI-generated definitions
 - One dashboard shows everything due today across all modules
 
@@ -89,7 +89,7 @@ BetterLearn is a full-stack spaced repetition app that helps you retain what you
 
 ## LeetCode Chrome Extension
 
-The `extension/` folder holds a Chrome extension that brings LeetCode tracking onto LeetCode and NeetCode. It uses your BetterLearn account and the same backend, so everything stays in sync with the web app.
+The `extension/` folder holds a Chrome extension that brings LeetCode tracking onto LeetCode and NeetCode. It is the only place to track LeetCode problems; the web app doesn't show them. It signs in with your BetterLearn account and stores problems through the same backend.
 
 - **Panel on the page:** on LeetCode and NeetCode, a blue BetterLearn tab sticks out from the right edge, near the bottom. Click it to open a panel (a third of the page) on the right with the problem you're on and everything due for review. The toolbar icon opens the same panel anywhere, and its badge shows how many problems are due.
 - **Rate after you submit:** on LeetCode the panel opens by itself when a Submit is Accepted. Pick Bad, Good or Great: a new problem is added to BetterLearn, a tracked one gets its next review scheduled. It then asks for the complexity, in your own words. The extension then resets LeetCode's editor to the default code, so your next attempt starts fresh (your submissions keep the code).
