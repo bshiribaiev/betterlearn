@@ -106,6 +106,7 @@ public class LeetcodeService {
         if (request.notes() != null) problem.setNotes(request.notes());
         if (request.lastReviewed() != null) problem.setLastReviewed(request.lastReviewed());
         if (request.difficulty() != null) problem.setDifficulty(request.difficulty());
+        if (request.complexity() != null) problem.setComplexity(request.complexity());
 
         return ProblemResponse.from(problemRepo.save(problem));
     }

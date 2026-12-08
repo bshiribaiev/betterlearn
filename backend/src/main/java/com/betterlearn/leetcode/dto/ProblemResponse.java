@@ -17,14 +17,15 @@ public record ProblemResponse(
         int repetition,
         String status,
         String confidence,
-        String difficulty
+        String difficulty,
+        String complexity
 ) {
     public static ProblemResponse from(LeetcodeProblem p) {
         return new ProblemResponse(
                 p.getId(), p.getUrl(), p.getTitle(), p.getNotes(),
                 p.getFirstAttempted(), p.getNextReview(), p.getLastReviewed(),
                 p.getIntervalDays(), p.getEasinessFactor(), p.getRepetition(),
-                p.getStatus(), p.getConfidence(), p.getDifficulty()
+                p.getStatus(), p.getConfidence(), p.getDifficulty(), p.getComplexity()
         );
     }
 }
