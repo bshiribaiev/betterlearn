@@ -99,7 +99,7 @@ function renderToggleLink(text, target) {
 function renderComplexityPrompt(problem, onSaved) {
   const input = createElement('input', {
     className: 'text-input',
-    attributes: { type: 'text', placeholder: 'Any way you like' },
+    attributes: { type: 'text', placeholder: 'e.g. O(n)' },
   });
   input.value = problem.complexity ?? '';
   const statusLine = createElement('p', { className: 'status' });
