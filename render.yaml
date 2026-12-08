@@ -15,8 +15,9 @@ services:
         value: https://betterlearn.app/auth/callback
       - key: APP_CORS_ALLOWED_ORIGINS
         value: https://betterlearn.app
+      # The second origin is the Chrome extension's Google sign-in (chrome.identity redirect)
       - key: APP_GOOGLE_ALLOWED_ORIGINS
-        value: https://betterlearn.app
+        value: https://betterlearn.app,https://bjpkkciaacohihngilaefhlcdedogheg.chromiumapp.org
       # Supabase Postgres
       - key: DATABASE_URL
         sync: false          # jdbc:postgresql://<host>:5432/postgres?sslmode=require
