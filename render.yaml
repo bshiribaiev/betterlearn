@@ -4,9 +4,11 @@ services:
     runtime: docker
     dockerfilePath: ./Dockerfile
     plan: starter            # ~$7/mo, always-on (no cold starts)
-    region: ohio             # match Supabase project region for low latency
-    healthCheckPath: /       # SPA index.html returns 200
+    region: oregon           # a service's region can't change after creation
     autoDeploy: true
+    domains:
+      - betterlearn.app
+      - www.betterlearn.app
     envVars:
       # Non-secret config (single-origin on betterlearn.app)
       - key: GOOGLE_REDIRECT_URI
