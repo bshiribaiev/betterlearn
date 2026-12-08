@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "BetterLearn for LeetCode",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "Rate LeetCode problems right after you submit and see which ones are due for review.",
   "icons": {
     "16": "icons/icon-16.png",
@@ -19,18 +19,37 @@
     "service_worker": "background.js",
     "type": "module"
   },
-  "permissions": ["storage", "alarms", "identity"],
-  "host_permissions": ["https://betterlearn.app/*", "http://localhost:4200/*"],
+  "permissions": [
+    "storage",
+    "alarms",
+    "identity"
+  ],
+  "host_permissions": [
+    "https://betterlearn.app/*"
+  ],
   "web_accessible_resources": [
     {
-      "resources": ["app/*", "styles/tokens.css", "icons/logo.svg", "content/page-launcher.css"],
-      "matches": ["https://leetcode.com/*", "https://neetcode.io/*"]
+      "resources": [
+        "app/*",
+        "styles/tokens.css",
+        "icons/logo.svg",
+        "content/page-launcher.css"
+      ],
+      "matches": [
+        "https://leetcode.com/*",
+        "https://neetcode.io/*"
+      ]
     }
   ],
   "content_scripts": [
     {
-      "matches": ["https://leetcode.com/*", "https://neetcode.io/*"],
-      "js": ["content/page-launcher.js"],
+      "matches": [
+        "https://leetcode.com/*",
+        "https://neetcode.io/*"
+      ],
+      "js": [
+        "content/page-launcher.js"
+      ],
       "run_at": "document_idle"
     }
   ]
