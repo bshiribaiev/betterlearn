@@ -1,6 +1,8 @@
 package com.betterlearn.quiz;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.time.Instant;
 
@@ -29,6 +31,7 @@ public class QuizSession {
     @Column(nullable = false)
     private int quality;
 
+    @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "questions_json", nullable = false, columnDefinition = "jsonb")
     private String questionsJson;
 
