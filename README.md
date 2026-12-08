@@ -26,6 +26,7 @@
   - [Built With](#built-with)
   - [Architecture](#architecture)
   - [Getting Started](#getting-started)
+  - [LeetCode Chrome Extension](#leetcode-chrome-extension)
   - [License](#license)
 </details>
 
@@ -35,7 +36,7 @@ BetterLearn is a full-stack spaced repetition app that helps you retain what you
 
 - Take notes on any topic, and Gemini generates quizzes from your content
 - Define terms in your notes and review them as flashcards
-- Track LeetCode problems with automatic review scheduling
+- Track LeetCode problems with automatic review scheduling, rating them right on LeetCode or NeetCode with the Chrome extension
 - Add vocabulary words with AI-generated definitions
 - One dashboard shows everything due today across all modules
 
@@ -85,6 +86,25 @@ BetterLearn is a full-stack spaced repetition app that helps you retain what you
    npx ng serve
    ```
 5. Open [http://localhost:4200](http://localhost:4200)
+
+## LeetCode Chrome Extension
+
+The `extension/` folder holds a Chrome extension that brings LeetCode tracking onto LeetCode and NeetCode. It uses your BetterLearn account and the same backend, so everything stays in sync with the web app.
+
+- **Panel on the page:** on LeetCode and NeetCode, a blue BetterLearn tab sticks out from the right edge, near the bottom. Click it to open a panel (a third of the page) on the right with the problem you're on and everything due for review. The toolbar icon opens the same panel anywhere, and its badge shows how many problems are due.
+- **Rate after you submit:** on LeetCode the panel opens by itself when a Submit finishes, showing the result. Pick Bad, Good or Great: a new problem is added to BetterLearn, a tracked one gets its next review scheduled.
+- **Manage each problem:** for the current problem, or any due one (click its row), change the difficulty, see your last rating, move the last-reviewed or next-review date, log a review, and edit notes.
+- **Login:** sign in with email and password inside the panel, or with Google (a Chrome sign-in window). Logging in or out on betterlearn.app does the same for the extension.
+
+### Install
+
+1. Open `chrome://extensions` and turn on **Developer mode**
+2. Click **Load unpacked** and pick the `extension/` folder
+3. After pulling changes, click the reload icon on the extension card and refresh open LeetCode tabs
+
+### Local development
+
+Set `APP_ORIGIN` in `extension/config.js` to `http://localhost:4200`, then reload the extension. The extension calls the API through the Angular dev server's proxy.
 
 ## License
 

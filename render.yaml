@@ -13,8 +13,9 @@ services:
         value: https://betterlearn.app/api/auth/google/callback
       - key: GOOGLE_FRONTEND_CALLBACK
         value: https://betterlearn.app/auth/callback
+      # The Chrome extension sends Origin: chrome-extension://<id> on POST/PUT/PATCH
       - key: APP_CORS_ALLOWED_ORIGINS
-        value: https://betterlearn.app
+        value: https://betterlearn.app,chrome-extension://bjpkkciaacohihngilaefhlcdedogheg
       # The second origin is the Chrome extension's Google sign-in (chrome.identity redirect)
       - key: APP_GOOGLE_ALLOWED_ORIGINS
         value: https://betterlearn.app,https://bjpkkciaacohihngilaefhlcdedogheg.chromiumapp.org
