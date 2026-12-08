@@ -12,11 +12,15 @@ import { AuthCallbackComponent } from './features/auth/auth-callback/auth-callba
 import { NoteEditorComponent } from './features/quiz/components/note-editor/note-editor.component';
 import { FlashcardSessionComponent } from './features/quiz/components/flashcard-session/flashcard-session.component';
 import { FlashcardResultsComponent } from './features/quiz/components/flashcard-results/flashcard-results.component';
+import { PrivacyPolicyComponent } from './features/legal/privacy-policy.component';
+import { TermsOfServiceComponent } from './features/legal/terms-of-service.component';
 export const routes: Routes = [
   { path: '', component: LandingComponent },
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },
   { path: 'auth/callback', component: AuthCallbackComponent },
+  { path: 'privacy', component: PrivacyPolicyComponent },
+  { path: 'terms', component: TermsOfServiceComponent },
   {
     path: '',
     canActivate: [authGuard],
