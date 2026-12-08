@@ -1,0 +1,82 @@
+/* Copied from the web app's Tailwind v4 theme (frontend/node_modules/tailwindcss/theme.css)
+   so the extension looks like the app. */
+:root,
+:host {
+  --font-sans: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+    'Noto Color Emoji';
+
+  --gray-50: oklch(98.5% 0.002 247.839);
+  --gray-100: oklch(96.7% 0.003 264.542);
+  --gray-200: oklch(92.8% 0.006 264.531);
+  --gray-300: oklch(87.2% 0.01 258.338);
+  --gray-400: oklch(70.7% 0.022 261.325);
+  --gray-500: oklch(55.1% 0.027 264.364);
+  --gray-600: oklch(44.6% 0.03 256.802);
+  --gray-700: oklch(37.3% 0.034 259.733);
+  --gray-900: oklch(21% 0.034 264.665);
+
+  --red-50: oklch(97.1% 0.013 17.38);
+  --red-100: oklch(93.6% 0.032 17.717);
+  --red-500: oklch(63.7% 0.237 25.331);
+  --red-600: oklch(57.7% 0.245 27.325);
+  --amber-50: oklch(98.7% 0.022 95.277);
+  --amber-100: oklch(96.2% 0.059 95.617);
+  --amber-500: oklch(76.9% 0.188 70.08);
+  --amber-600: oklch(66.6% 0.179 58.318);
+  --emerald-50: oklch(97.9% 0.021 166.113);
+  --emerald-100: oklch(95% 0.052 163.051);
+  --emerald-500: oklch(69.6% 0.17 162.48);
+  --emerald-600: oklch(59.6% 0.145 163.225);
+  --teal-500: oklch(70.4% 0.14 182.503);
+  --teal-600: oklch(60% 0.118 184.704);
+  --sky-400: oklch(74.6% 0.16 232.661);
+  --sky-500: oklch(68.5% 0.169 237.323);
+  --sky-600: oklch(58.8% 0.158 241.966);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--gray-900);
+  text-decoration: none;
+}
+
+.brand img {
+  width: 24px;
+  height: 24px;
+}
+
+.rating {
+  flex: 1;
+  padding: 16px 0;
+  border-radius: 12px;
+  border: 1px solid;
+  font: 600 16px var(--font-sans);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.rating.bad { background: var(--red-50); color: var(--red-600); border-color: var(--red-100); }
+.rating.bad:hover { background: var(--red-100); }
+.rating.good { background: var(--amber-50); color: var(--amber-600); border-color: var(--amber-100); }
+.rating.good:hover { background: var(--amber-100); }
+.rating.great { background: var(--emerald-50); color: var(--emerald-600); border-color: var(--emerald-100); }
+.rating.great:hover { background: var(--emerald-100); }
+
+.primary {
+  padding: 6px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--teal-500);
+  color: white;
+  font: 500 14px var(--font-sans);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.primary:hover {
+  background: var(--teal-600);
+}

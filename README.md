@@ -92,9 +92,9 @@ BetterLearn is a full-stack spaced repetition app that helps you retain what you
 The `extension/` folder holds a Chrome extension that brings LeetCode tracking onto LeetCode and NeetCode. It uses your BetterLearn account and the same backend, so everything stays in sync with the web app.
 
 - **Panel on the page:** on LeetCode and NeetCode, a blue BetterLearn tab sticks out from the right edge, near the bottom. Click it to open a panel (a third of the page) on the right with the problem you're on and everything due for review. The toolbar icon opens the same panel anywhere, and its badge shows how many problems are due.
-- **Rate after you submit:** on LeetCode the panel opens by itself when a Submit finishes, showing the result. Pick Bad, Good or Great: a new problem is added to BetterLearn, a tracked one gets its next review scheduled.
+- **Rate after you submit:** on LeetCode the panel opens by itself when a Submit is Accepted. Pick Bad, Good or Great: a new problem is added to BetterLearn, a tracked one gets its next review scheduled. It then asks for the complexity, in your own words. The extension then resets LeetCode's editor to the default code, so your next attempt starts fresh (your submissions keep the code).
 - **Manage each problem:** for the current problem, or any due one (click its row), change the difficulty, see your last rating, move the last-reviewed or next-review date, log a review, and edit notes.
-- **Login:** sign in with email and password inside the panel, or with Google (a Chrome sign-in window). Logging in or out on betterlearn.app does the same for the extension.
+- **Login:** sign in with email and password inside the panel, or with Google (a Chrome sign-in window). Sign out from the panel's header. A sign-in lasts 30 days.
 
 ### Install
 
