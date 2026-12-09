@@ -52,8 +52,9 @@ public class LeetcodeProblem {
     @Column(length = 10)
     private String difficulty;
 
-    // Time/space complexity in the user's own words, e.g. "O(n log n) time, O(1) space".
-    private String complexity;
+    // In the user's own words, e.g. "O(n log n)".
+    private String timeComplexity;
+    private String spaceComplexity;
 
     @Column(name = "last_reviewed", nullable = false)
     private LocalDate lastReviewed = UserClock.today();
@@ -104,8 +105,10 @@ public class LeetcodeProblem {
 
     public String getDifficulty() { return difficulty; }
     public void setDifficulty(String difficulty) { this.difficulty = difficulty; }
-    public String getComplexity() { return complexity; }
-    public void setComplexity(String complexity) { this.complexity = complexity; }
+    public String getTimeComplexity() { return timeComplexity; }
+    public void setTimeComplexity(String timeComplexity) { this.timeComplexity = timeComplexity; }
+    public String getSpaceComplexity() { return spaceComplexity; }
+    public void setSpaceComplexity(String spaceComplexity) { this.spaceComplexity = spaceComplexity; }
 
     public LocalDate getLastReviewed() { return lastReviewed; }
     public void setLastReviewed(LocalDate lastReviewed) { this.lastReviewed = lastReviewed; }

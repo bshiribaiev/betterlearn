@@ -18,6 +18,9 @@ public record ProblemResponse(
         String status,
         String confidence,
         String difficulty,
+        String timeComplexity,
+        String spaceComplexity,
+        // The time complexity again, for extension versions before 1.0.2.
         String complexity
 ) {
     public static ProblemResponse from(LeetcodeProblem p) {
@@ -25,7 +28,8 @@ public record ProblemResponse(
                 p.getId(), p.getUrl(), p.getTitle(), p.getNotes(),
                 p.getFirstAttempted(), p.getNextReview(), p.getLastReviewed(),
                 p.getIntervalDays(), p.getEasinessFactor(), p.getRepetition(),
-                p.getStatus(), p.getConfidence(), p.getDifficulty(), p.getComplexity()
+                p.getStatus(), p.getConfidence(), p.getDifficulty(),
+                p.getTimeComplexity(), p.getSpaceComplexity(), p.getTimeComplexity()
         );
     }
 }

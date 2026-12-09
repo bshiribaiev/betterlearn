@@ -106,7 +106,8 @@ public class LeetcodeService {
         if (request.notes() != null) problem.setNotes(request.notes());
         if (request.lastReviewed() != null) problem.setLastReviewed(request.lastReviewed());
         if (request.difficulty() != null) problem.setDifficulty(request.difficulty());
-        if (request.complexity() != null) problem.setComplexity(request.complexity());
+        if (request.timeComplexityOrLegacy() != null) problem.setTimeComplexity(request.timeComplexityOrLegacy());
+        if (request.spaceComplexity() != null) problem.setSpaceComplexity(request.spaceComplexity());
         if (request.url() != null) changeUrl(userId, problem, request.url().trim());
 
         return ProblemResponse.from(problemRepo.save(problem));

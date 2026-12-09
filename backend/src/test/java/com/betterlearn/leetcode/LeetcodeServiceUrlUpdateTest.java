@@ -39,7 +39,7 @@ class LeetcodeServiceUrlUpdateTest {
     }
 
     private ProblemUpdateRequest urlChange(String url) {
-        return new ProblemUpdateRequest(null, null, null, null, null, url);
+        return new ProblemUpdateRequest(null, null, null, null, null, null, url, null);
     }
 
     @Test
@@ -61,6 +61,19 @@ class LeetcodeServiceUrlUpdateTest {
         assertThrows(IllegalArgumentException.class,
                 () -> service.update(USER_ID, PROBLEM_ID, urlChange(NEW_URL)));
         assertEquals(OLD_URL, problem.getUrl());
+    }
+
+    @Test
+    void legacyComplexityField_isSavedAsTimeComplexity() {
+        service.update(USER_ID, PROBLEM_ID, new ProblemUpdateRequest(null, null, null, null, null, null, null, "O(n)"));
+        assertEquals("O(n)", problem.getTimeComplexity());
+    }
+
+    @Test
+    void timeAndSpaceComplexity_areSavedSeparately() {
+        service.update(USER_ID, PROBLEM_ID, new ProblemUpdateRequest(null, null, null, null, "O(n)", "O(1)", null, null));
+        assertEquals("O(n)", problem.getTimeComplexity());
+        assertEquals("O(1)", problem.getSpaceComplexity());
     }
 
     @Test
