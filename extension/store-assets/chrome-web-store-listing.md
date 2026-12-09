@@ -10,10 +10,10 @@ Spaced repetition for LeetCode problems, so you remember the problems you've sol
 When your LeetCode submission is accepted, a BetterLearn panel opens on the right. Rate how it went (Bad, Good or Great) and BetterLearn schedules the next review: sooner for problems you struggled with, later for ones you nailed.
 
 - Rate right after you solve: the panel opens on its own when a submission is Accepted.
-- Say the complexity: after each rating, write the time and space complexity in your own words, so you never skip thinking about it.
+- Say the complexity: after each rating, it asks for the time complexity, then the space complexity, so you never skip thinking about it.
 - Start fresh next time: after you rate, the editor is reset to the starting code, so your next attempt is from scratch. Your accepted code stays in Submissions.
 - See what's due: the review queue shows every problem due today, on LeetCode and NeetCode. Open any problem in one click.
-- Edit anything: difficulty, review dates, notes, complexity and the problem link.
+- Edit anything: difficulty, review dates, notes and the problem link.
 
 Sign in with your BetterLearn account (email and password, or Google). Free.
 

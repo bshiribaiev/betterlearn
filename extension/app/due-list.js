@@ -37,7 +37,7 @@ function renderSummary(problem, onToggle) {
   ]);
 }
 
-// Right after a rating the row stays put to ask for the complexity; saving it moves the
+// Right after a rating the row stays put to ask for the time and space complexity; saving both moves the
 // problem to the bottom of the queue.
 function renderReviewedRow(problem, onQueueChanged) {
   const row = createElement('li', { className: 'due-row expanded' });

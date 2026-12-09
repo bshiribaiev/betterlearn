@@ -19,11 +19,19 @@ export function confidenceLabel(confidence) {
   return CONFIDENCE_LABELS[confidence] ?? 'New';
 }
 
+// Sequels like "House Robber II" keep their numerals.
+const ROMAN_NUMERALS = new Set(['ii', 'iii', 'iv', 'v', 'vi']);
+
 export function titleFromSlug(slug) {
   return slug
     .split('-')
-    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .map(word => (ROMAN_NUMERALS.has(word) ? word.toUpperCase() : word.charAt(0).toUpperCase() + word.slice(1)))
     .join(' ');
+}
+
+// "n" or "n log n" is saved as "O(n)" / "O(n log n)"; an answer with brackets is kept as typed.
+export function asBigO(answer) {
+  return answer.includes('(') ? answer : `O(${answer})`;
 }
 
 export function todayIso() {

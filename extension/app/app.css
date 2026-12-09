@@ -44,6 +44,25 @@ main {
   padding: 16px 20px 24px;
 }
 
+footer {
+  padding: 12px 20px 16px;
+  border-top: 1px solid var(--gray-100);
+}
+
+.page-tab-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--gray-500);
+  cursor: pointer;
+}
+
+.page-tab-toggle input {
+  margin: 0;
+  accent-color: #0ea5e9;
+}
+
 .close {
   border: none;
   background: none;

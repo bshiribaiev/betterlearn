@@ -19,6 +19,10 @@
   transition: width 0.15s, background 0.15s;
 }
 
+.launcher.hidden {
+  display: none;
+}
+
 .launcher:hover {
   width: 42px;
   background: #0284c7;

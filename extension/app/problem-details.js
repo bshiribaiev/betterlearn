@@ -1,6 +1,6 @@
 import { createElement, sendToBackground } from './dom.js';
 import { runAction } from './actions.js';
-import { DIFFICULTIES, RATINGS, confidenceLabel, formatShortDate } from './format.js';
+import { DIFFICULTIES, RATINGS, asBigO, confidenceLabel, formatShortDate } from './format.js';
 
 function renderField(label, control) {
   return createElement('div', { className: 'field' }, [
@@ -82,8 +82,6 @@ function renderSchedule(problem, statusLine, onUpdated) {
       update('updateProblem', { id, changes: { lastReviewed } }))),
     renderField('Next review', renderDateInput(problem.nextReview, nextReview =>
       update('rescheduleProblem', { id, nextReview }))),
-    renderField('Complexity', renderTextField(problem.complexity, complexity =>
-      update('updateProblem', { id, changes: { complexity } }))),
     renderField('Link', renderTextField(problem.url, url =>
       update('updateProblem', { id, changes: { url } }))),
   ]);
@@ -97,46 +95,72 @@ function renderToggleLink(text, target) {
   return createElement('button', { className: 'link', text, onClick: () => target.classList.toggle('hidden') });
 }
 
-// Asked right after a rating, in the user's own words; nothing is checked or parsed.
-function renderComplexityPrompt(problem, onSaved) {
+const COMPLEXITY_QUESTIONS = [
+  { field: 'timeComplexity', label: 'Time', question: "What's the time complexity?" },
+  { field: 'spaceComplexity', label: 'Space', question: "What's the space complexity?" },
+];
+
+// One question, in the user's own words. Starts empty so the user works it out again instead of
+// copying last time's answer; a bare answer like "n" is saved as "O(n)".
+function renderComplexityPrompt(problem, { field, question }, onSaved) {
   const input = createElement('input', {
     className: 'text-input',
     attributes: { type: 'text', placeholder: 'e.g. O(n)' },
   });
-  input.value = problem.complexity ?? '';
   const statusLine = createElement('p', { className: 'status' });
   const save = async () => {
-    const complexity = input.value.trim();
-    if (!complexity) return;
-    const updated = await runAction(statusLine, 'updateProblem', { id: problem.id, changes: { complexity } });
+    const answer = input.value.trim();
+    if (!answer) return;
+    const updated = await runAction(statusLine, 'updateProblem', { id: problem.id, changes: { [field]: asBigO(answer) } });
     if (updated) onSaved(updated);
   };
   input.addEventListener('keydown', event => {
     if (event.key === 'Enter') save();
   });
   return createElement('div', { className: 'complexity-prompt' }, [
-    createElement('p', { className: 'prompt', text: "What's the complexity?" }),
+    createElement('p', { className: 'prompt', text: question }),
     createElement('div', { className: 'complexity-row' }, [input, createElement('button', { className: 'secondary', text: 'Save', onClick: save })]),
     statusLine,
   ]);
 }
 
-function renderComplexityLine(problem) {
-  return createElement('p', { className: 'complexity-line', text: `Complexity: ${problem.complexity}` });
+// Shown only after the user answers, so last time's answer can't give this one away.
+function renderComplexityLine(label, answer, previousAnswer) {
+  const line = createElement('p', { className: 'complexity-line', text: `${label}: ${answer}` });
+  if (!previousAnswer || previousAnswer === answer) return line;
+  return createElement('div', {}, [
+    line,
+    createElement('p', { className: 'complexity-line muted', text: `Last time: ${previousAnswer}` }),
+  ]);
 }
 
-// After a rating: the next review date, then the complexity question.
-// onEdit (optional) adds a link back to the full controls. onComplexitySaved runs after saving it.
+// Time first, then space once time is saved. onAllSaved runs after the last answer.
+function renderComplexityQuestions(problem, onAllSaved) {
+  const container = createElement('div', {});
+  const ask = (index, current) => {
+    const topic = COMPLEXITY_QUESTIONS[index];
+    const prompt = renderComplexityPrompt(current, topic, updated => {
+      prompt.replaceWith(renderComplexityLine(topic.label, updated[topic.field], problem[topic.field]));
+      if (index + 1 < COMPLEXITY_QUESTIONS.length) {
+        ask(index + 1, updated);
+        return;
+      }
+      onAllSaved(updated);
+    });
+    container.append(prompt);
+  };
+  ask(0, problem);
+  return container;
+}
+
+// After a rating: the next review date, then the complexity questions.
+// onEdit (optional) adds a link back to the full controls. onComplexitySaved runs after both answers.
 export function renderReviewedSummary(problem, { onEdit, onComplexitySaved }) {
   const resultLine = createElement('div', { className: 'reviewed-summary' }, [
     createElement('p', { className: 'status success', text: reviewedMessage(problem) }),
   ]);
   if (onEdit) resultLine.append(createElement('button', { className: 'link', text: 'Details', onClick: onEdit }));
-  const prompt = renderComplexityPrompt(problem, updated => {
-    prompt.replaceWith(renderComplexityLine(updated));
-    onComplexitySaved(updated);
-  });
-  return createElement('div', {}, [resultLine, prompt]);
+  return createElement('div', {}, [resultLine, renderComplexityQuestions(problem, onComplexitySaved)]);
 }
 
 // Asks for a second click instead of a browser confirm dialog, which would block the page.

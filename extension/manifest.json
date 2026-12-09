@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "BetterLearn: Spaced Repetition for LeetCode",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Spaced repetition for LeetCode problems. Rate each problem after you solve it and review it again right before you'd forget.",
   "icons": {
     "16": "icons/icon-16.png",

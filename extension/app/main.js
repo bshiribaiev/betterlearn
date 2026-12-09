@@ -2,6 +2,7 @@ import { createElement, sendToBackground } from './dom.js';
 import { renderCurrentProblem } from './current-problem.js';
 import { renderDueList } from './due-list.js';
 import { renderLoginView } from './login-view.js';
+import { renderPageTabToggle } from './page-tab-toggle.js';
 
 // mode: "drawer" inside the page on LeetCode/NeetCode, "popup" from the toolbar icon.
 // The drawer also gets the problem open in the page (slug) and the page's origin (host),
@@ -73,6 +74,7 @@ async function render() {
 async function start() {
   document.body.classList.add(mode);
   setUpHeader();
+  document.body.append(createElement('footer', {}, [await renderPageTabToggle()]));
   // Every login and logout changes the stored token, including an expired token cleared by api.js.
   chrome.storage.onChanged.addListener(changes => {
     if (changes.token) render();

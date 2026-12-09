@@ -65,7 +65,7 @@
     stylesheet.href = chrome.runtime.getURL('content/page-launcher.css');
 
     const launcher = document.createElement('button');
-    launcher.className = 'launcher';
+    launcher.className = 'launcher hidden';
     launcher.title = 'BetterLearn';
     launcher.textContent = 'B';
     launcher.addEventListener('click', toggleDrawer);
@@ -78,7 +78,27 @@
 
     shadowRoot.append(stylesheet, launcher, panel);
     document.documentElement.append(host);
-    return { panel, iframe };
+    return { launcher, panel, iframe };
+  }
+
+  // Tab visibility
+  // The toggle in the panel's footer saves this setting. Hiding the tab doesn't stop the
+  // drawer opening by itself on an Accepted submit. The tab starts hidden until the setting is read.
+  const SHOW_PAGE_TAB_KEY = 'showPageTab';
+
+  function showLauncher(visible) {
+    drawer.launcher.classList.toggle('hidden', !visible);
+  }
+
+  async function applyPageTabSetting() {
+    const { [SHOW_PAGE_TAB_KEY]: showPageTab = true } = await chrome.storage.local.get(SHOW_PAGE_TAB_KEY);
+    showLauncher(showPageTab);
+  }
+
+  function listenForPageTabSetting() {
+    chrome.storage.onChanged.addListener(changes => {
+      if (changes[SHOW_PAGE_TAB_KEY]) showLauncher(changes[SHOW_PAGE_TAB_KEY].newValue !== false);
+    });
   }
 
   // Submit detection (LeetCode)
@@ -152,5 +172,7 @@
   });
 
   drawer = createDrawer();
+  applyPageTabSetting();
+  listenForPageTabSetting();
   if (isLeetcode) listenForSubmit();
 })();
