@@ -66,6 +66,50 @@ class Sm2ServiceTest {
     }
 
     @Test
+    void firstPerfectReview_skipsToFourDays() {
+        Sm2Result result = sm2Service.calculate(2.5, 0, 0, 5);
+        assertEquals(1, result.repetition());
+        assertEquals(4, result.intervalDays());
+    }
+
+    @Test
+    void perfectReviewAfterFailure_skipsToFourDays() {
+        Sm2Result result = sm2Service.calculate(2.18, 0, 1, 5, 1);
+        assertEquals(4, result.intervalDays());
+    }
+
+    @Test
+    void lateFirstReview_keepsTheGapThatPassed() {
+        Sm2Result result = sm2Service.calculate(2.5, 0, 1, 5, 15);
+        assertEquals(15, result.intervalDays());
+    }
+
+    @Test
+    void lateSecondReview_keepsTheGapThatPassed() {
+        Sm2Result result = sm2Service.calculate(2.5, 1, 1, 3, 10);
+        assertEquals(10, result.intervalDays());
+    }
+
+    @Test
+    void lateLaterReview_growsFromTheGapThatPassed() {
+        Sm2Result result = sm2Service.calculate(2.5, 2, 6, 4, 20);
+        assertEquals(50, result.intervalDays());
+    }
+
+    @Test
+    void earlyReview_growsFromThePlannedGap() {
+        Sm2Result result = sm2Service.calculate(2.5, 2, 6, 4, 3);
+        assertEquals(15, result.intervalDays());
+    }
+
+    @Test
+    void lateFailedReview_stillResetsToOneDay() {
+        Sm2Result result = sm2Service.calculate(2.5, 4, 20, 1, 40);
+        assertEquals(1, result.intervalDays());
+        assertEquals(0, result.repetition());
+    }
+
+    @Test
     void invalidQuality_throws() {
         assertThrows(IllegalArgumentException.class,
                 () -> sm2Service.calculate(2.5, 0, 0, 6));

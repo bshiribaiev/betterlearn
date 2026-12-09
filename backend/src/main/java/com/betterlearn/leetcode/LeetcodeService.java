@@ -148,7 +148,8 @@ public class LeetcodeService {
                 problem.getEasinessFactor(),
                 problem.getRepetition(),
                 problem.getIntervalDays(),
-                quality
+                quality,
+                daysSinceLastReview(problem)
         );
 
         problem.applySmResult(
@@ -163,6 +164,12 @@ public class LeetcodeService {
 
         reviewRepo.save(new LeetcodeReview(problem, quality));
         return ProblemResponse.from(problemRepo.save(problem));
+    }
+
+    private static int daysSinceLastReview(LeetcodeProblem problem) {
+        if (problem.getLastReviewed() == null) return 0;
+        long days = java.time.temporal.ChronoUnit.DAYS.between(problem.getLastReviewed(), com.betterlearn.common.UserClock.today());
+        return (int) Math.max(0, days);
     }
 
     public List<ReviewResponse> getHistory(Long userId, Long problemId) {
