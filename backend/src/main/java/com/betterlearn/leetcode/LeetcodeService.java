@@ -69,22 +69,15 @@ public class LeetcodeService {
         }
 
         User user = userRepo.getReferenceById(userId);
-        String title = request.title() != null && !request.title().isBlank()
-                ? request.title()
-                : parseTitleFromUrl(request.url());
+        String slug = parseSlugFromUrl(request.url());
+        LeetcodeQuestion question = slug != null ? fetchQuestionFromLeetCode(slug) : LeetcodeQuestion.UNKNOWN;
+        String title = chooseTitle(request, question);
 
         String confidence = request.confidence() != null ? request.confidence() : "none";
         LeetcodeProblem problem = new LeetcodeProblem(user, request.url(), title, request.notes(), confidence);
 
-        if (request.difficulty() != null) {
-            problem.setDifficulty(request.difficulty());
-        } else {
-            String slug = parseSlugFromUrl(request.url());
-            if (slug != null) {
-                String fetched = fetchDifficultyFromLeetCode(slug);
-                if (fetched != null) problem.setDifficulty(fetched);
-            }
-        }
+        String difficulty = request.difficulty() != null ? request.difficulty() : question.difficulty();
+        if (difficulty != null) problem.setDifficulty(difficulty);
 
         if (!"none".equals(confidence)) {
             int quality = confidenceToQuality(confidence);
@@ -96,6 +89,13 @@ public class LeetcodeService {
         }
 
         return ProblemResponse.from(problemRepo.save(problem));
+    }
+
+    // LeetCode's own title beats one rebuilt from the slug, which can't know "II" or "Pow(x, n)".
+    private static String chooseTitle(ProblemCreateRequest request, LeetcodeQuestion question) {
+        if (request.title() != null && !request.title().isBlank()) return request.title();
+        if (question.title() != null) return question.title();
+        return parseTitleFromUrl(request.url());
     }
 
     @Transactional
@@ -229,7 +229,7 @@ public class LeetcodeService {
         for (LeetcodeProblem p : problems) {
             String slug = parseSlugFromUrl(p.getUrl());
             if (slug == null) continue;
-            String difficulty = fetchDifficultyFromLeetCode(slug);
+            String difficulty = fetchQuestionFromLeetCode(slug).difficulty();
             if (difficulty != null) {
                 p.setDifficulty(difficulty);
                 problemRepo.save(p);
@@ -248,9 +248,13 @@ public class LeetcodeService {
         return after.contains("/") ? after.substring(0, after.indexOf('/')) : after;
     }
 
-    private String fetchDifficultyFromLeetCode(String slug) {
+    private record LeetcodeQuestion(String title, String difficulty) {
+        static final LeetcodeQuestion UNKNOWN = new LeetcodeQuestion(null, null);
+    }
+
+    private LeetcodeQuestion fetchQuestionFromLeetCode(String slug) {
         try {
-            String query = "query { question(titleSlug: \"" + slug + "\") { difficulty } }";
+            String query = "query { question(titleSlug: \"" + slug + "\") { title difficulty } }";
             Map<String, Object> body = Map.of("query", query);
 
             HttpHeaders headers = new HttpHeaders();
@@ -259,27 +263,30 @@ public class LeetcodeService {
 
             HttpEntity<Map<String, Object>> request = new HttpEntity<>(body, headers);
             JsonNode response = restTemplate.postForObject("https://leetcode.com/graphql", request, JsonNode.class);
-            if (response == null) return null;
-            String difficulty = response.path("data").path("question").path("difficulty").asText(null);
-            if (difficulty == null) return null;
-            return difficulty.toLowerCase();
+            if (response == null) return LeetcodeQuestion.UNKNOWN;
+            JsonNode question = response.path("data").path("question");
+            String title = question.path("title").asText(null);
+            String difficulty = question.path("difficulty").asText(null);
+            return new LeetcodeQuestion(title, difficulty != null ? difficulty.toLowerCase() : null);
         } catch (Exception e) {
-            log.warn("Failed to fetch LeetCode difficulty for {}: {}", slug, e.getMessage());
-            return null;
+            log.warn("Failed to fetch LeetCode question for {}: {}", slug, e.getMessage());
+            return LeetcodeQuestion.UNKNOWN;
         }
     }
 
+    // Fallback when LeetCode can't be reached. Sequels like "House Robber II" keep their numerals.
+    private static final java.util.Set<String> ROMAN_NUMERALS = java.util.Set.of("ii", "iii", "iv", "v", "vi");
+
     private static String slugToTitle(String slug) {
-        String[] words = slug.split("-");
-        StringBuilder title = new StringBuilder();
-        for (String word : words) {
-            if (!word.isEmpty()) {
-                title.append(Character.toUpperCase(word.charAt(0)))
-                     .append(word.substring(1))
-                     .append(' ');
-            }
-        }
-        String result = title.toString().trim();
-        return result.isEmpty() ? slug : result;
+        String title = java.util.Arrays.stream(slug.split("-"))
+                .filter(word -> !word.isEmpty())
+                .map(LeetcodeService::capitalizeTitleWord)
+                .collect(java.util.stream.Collectors.joining(" "));
+        return title.isEmpty() ? slug : title;
+    }
+
+    private static String capitalizeTitleWord(String word) {
+        if (ROMAN_NUMERALS.contains(word)) return word.toUpperCase();
+        return Character.toUpperCase(word.charAt(0)) + word.substring(1);
     }
 }

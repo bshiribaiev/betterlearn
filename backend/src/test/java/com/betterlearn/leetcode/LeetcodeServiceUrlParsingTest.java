@@ -30,6 +30,14 @@ class LeetcodeServiceUrlParsingTest {
     }
 
     @Test
+    void sequelTitle_keepsRomanNumeral() {
+        assertEquals("House Robber II",
+                LeetcodeService.parseTitleFromUrl("https://leetcode.com/problems/house-robber-ii/"));
+        assertEquals("Single Number III",
+                LeetcodeService.parseTitleFromUrl("https://leetcode.com/problems/single-number-iii/"));
+    }
+
+    @Test
     void neetcodeUrlWithQueryString_parsesSlug() {
         assertEquals("sliding-window-maximum",
                 LeetcodeService.parseSlugFromUrl(NEETCODE_URL + "?list=neetcode150"));
