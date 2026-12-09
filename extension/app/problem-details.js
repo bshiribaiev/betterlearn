@@ -84,6 +84,8 @@ function renderSchedule(problem, statusLine, onUpdated) {
       update('rescheduleProblem', { id, nextReview }))),
     renderField('Complexity', renderTextField(problem.complexity, complexity =>
       update('updateProblem', { id, changes: { complexity } }))),
+    renderField('Link', renderTextField(problem.url, url =>
+      update('updateProblem', { id, changes: { url } }))),
   ]);
 }
 

@@ -7,5 +7,6 @@ public record ProblemUpdateRequest(
         String notes,
         LocalDate lastReviewed,
         String difficulty,
-        String complexity
+        String complexity,
+        String url
 ) {}

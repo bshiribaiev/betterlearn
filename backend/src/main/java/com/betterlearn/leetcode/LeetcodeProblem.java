@@ -82,6 +82,7 @@ public class LeetcodeProblem {
     public Long getId() { return id; }
     public User getUser() { return user; }
     public String getUrl() { return url; }
+    public void setUrl(String url) { this.url = url; }
     public String getTitle() { return title; }
     public String getNotes() { return notes; }
     public LocalDate getFirstAttempted() { return firstAttempted; }

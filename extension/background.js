@@ -8,6 +8,7 @@ import {
   findProblemBySlug,
   rescheduleProblem,
   reviewProblem,
+  slugFromUrl,
   updateProblem,
 } from './problems.js';
 
@@ -25,7 +26,7 @@ const actions = {
   addProblem: async (payload) => withBadgeRefresh(addProblemWithRating(payload)),
   reviewProblem: async (payload) => withBadgeRefresh(reviewProblem(payload)),
   rescheduleProblem: async (payload) => withBadgeRefresh(rescheduleProblem(payload)),
-  updateProblem,
+  updateProblem: ({ id, changes }) => updateProblem({ id, changes: checkLinkChange(changes) }),
   deleteProblem: async (payload) => withBadgeRefresh(deleteProblem(payload)),
 };
 
@@ -33,9 +34,17 @@ const actions = {
 const PROBLEM_SITES = ['https://leetcode.com', 'https://neetcode.io'];
 
 function problemUrl(url) {
-  const parsed = new URL(url);
-  if (!PROBLEM_SITES.includes(parsed.origin)) throw new Error(`Not a LeetCode or NeetCode URL: ${url}`);
+  const parsed = URL.canParse(url) ? new URL(url) : null;
+  if (!parsed || !PROBLEM_SITES.includes(parsed.origin)) throw new Error(`Not a LeetCode or NeetCode URL: ${url}`);
   return parsed.href;
+}
+
+// The panel finds a problem by the slug in its link, so a new link must be a problem page.
+function checkLinkChange(changes) {
+  if (changes.url === undefined) return changes;
+  const url = problemUrl(changes.url);
+  if (!slugFromUrl(url)) throw new Error(`Not a problem page: ${changes.url}`);
+  return { ...changes, url };
 }
 
 async function withBadgeRefresh(pendingResult) {

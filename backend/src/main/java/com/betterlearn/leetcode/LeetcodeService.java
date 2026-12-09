@@ -107,8 +107,22 @@ public class LeetcodeService {
         if (request.lastReviewed() != null) problem.setLastReviewed(request.lastReviewed());
         if (request.difficulty() != null) problem.setDifficulty(request.difficulty());
         if (request.complexity() != null) problem.setComplexity(request.complexity());
+        if (request.url() != null) changeUrl(userId, problem, request.url().trim());
 
         return ProblemResponse.from(problemRepo.save(problem));
+    }
+
+    // The extension finds a problem by the slug in its link, so a link without one can't be matched.
+    private void changeUrl(Long userId, LeetcodeProblem problem, String url) {
+        if (url.equals(problem.getUrl())) return;
+        String slug = parseSlugFromUrl(url);
+        if (slug == null || slug.isBlank()) {
+            throw new IllegalArgumentException("Link must point to a problem page (/problems/<name>): " + url);
+        }
+        if (problemRepo.existsByUserIdAndUrl(userId, url)) {
+            throw new IllegalArgumentException("Problem already tracked: " + url);
+        }
+        problem.setUrl(url);
     }
 
     @Transactional
